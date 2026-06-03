@@ -1,0 +1,17 @@
+REVOKE EXECUTE ON FUNCTION public.admin_tournament_add_player(uuid, uuid) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_tournament_add_guest(uuid, text) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_tournament_remove_player(uuid, uuid) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_update_tournament(uuid, text, text, text, text, timestamptz, timestamptz, text) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_generate_bracket(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_set_winner(uuid, uuid) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_undo_match(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_bracket_swap_slot(uuid, int, uuid, int) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public._advance_byes(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_tournament_add_player(uuid, uuid) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_tournament_add_guest(uuid, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_tournament_remove_player(uuid, uuid) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_update_tournament(uuid, text, text, text, text, timestamptz, timestamptz, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_generate_bracket(uuid) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_set_winner(uuid, uuid) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_undo_match(uuid) TO service_role;
+GRANT EXECUTE ON FUNCTION public.admin_bracket_swap_slot(uuid, int, uuid, int) TO service_role;
